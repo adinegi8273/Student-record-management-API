@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management API</title>
+
+<style>
+
+    h1{
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+    <h1>Student Record Management API (used express.JS)</h1>
+    <hr><br><br><br>
+    <div class = "chooseOptionsContainer">
+        <select name="studentDropdown" id="studentDropdown"></select>
+        <br><br><br><br><br>
+        <select name="courseDropdown" id="courseDropdown"></select>
+    </div>
+    <br><br><br><br><br><br>
+    <button id="submit">Submit</button>
+
+    <br><br>
+    <p id="ans"></p>
+
+
+    <script>
+
+        /* as website loads, u should load the student and course information from postgres */
+
+        window.addEventListener("DOMContentLoaded",async ()=>{
+
+            try{
+                let data = await fetch("http://localhost:3000/student");
+                let res = await data.json();
+                
+                let studentDropdown = document.getElementById("studentDropdown");
+                res.forEach(student=>{
+
+                    let option = document.createElement("option");
+                    option.textContent = student;
+                    studentDropdown.appendChild(option);
+                });
+            }
+            catch(error){
+                console.log(error);
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded",async ()=>{
+
+            try{ 
+                let data = await fetch("http://localhost:3000/course");
+                let res = await data.json();
+                
+                let courseDropdown = document.getElementById("courseDropdown");
+                res.forEach(course=>{
+
+                    let option = document.createElement("option");
+                    option.textContent = course;
+                    courseDropdown.appendChild(option);
+                });
+            }
+            catch(error){
+                console.log(error);
+            }
+        });
+
+        let btn = document.getElementById("submit");
+
+        btn.addEventListener("click",async (event)=>{
+        
+            event.preventDefault();
+            
+            let student = document.getElementById("studentDropdown").value;
+            let course = document.getElementById("courseDropdown").value;
+            let ans = document.getElementById("ans");
+            try{
+
+                let res = await fetch("http://localhost:3000/enrollment",{
+
+                    method:"POST",
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+                    body:JSON.stringify({
+                        "studentName":student,
+                        "courseName":course
+                    })
+                })
+
+                let data = await res.json();
+                ans.textContent = data.message;
+            }
+            catch(error){
+                console.log(error);
+            }
+        });
+
+
+
+    </script>
+</body>
+</html>
