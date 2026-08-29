@@ -1,0 +1,25 @@
+{
+  "name": "student-record-management-api",
+  "version": "1.0.0",
+  "description": "this api is used for crud operations",
+  "keywords": [
+    "default"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "default"
+  },
+  "license": "MIT",
+  "author": "Aditya",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "pg": "^8.23.0"
+  }
+}
